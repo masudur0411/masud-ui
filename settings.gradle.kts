@@ -20,6 +20,7 @@ include(
     ":masud-ios",
     ":masud-icons",
     ":masud-m3",
+    ":masud-material3",
     ":masud-nav-typed",
     ":masud-markdown",
     ":example",
