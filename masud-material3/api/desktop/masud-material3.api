@@ -1,0 +1,5 @@
+public final class ui/masud/material3/MasudMaterialThemeKt {
+	public static final fun MasudMaterialTheme (ZLui/masud/theme/MasudMaterials;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun materialMasudColorScheme (ZLandroidx/compose/runtime/Composer;II)Lui/masud/theme/MasudColorScheme;
+}
+

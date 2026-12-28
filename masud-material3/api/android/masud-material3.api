@@ -1,0 +1,10 @@
+public final class ui/masud/material3/MaterialColors_androidKt {
+	public static final fun toMasudColorScheme (Landroidx/compose/material3/ColorScheme;Z)Lui/masud/theme/MasudColorScheme;
+	public static synthetic fun toMasudColorScheme$default (Landroidx/compose/material3/ColorScheme;ZILjava/lang/Object;)Lui/masud/theme/MasudColorScheme;
+}
+
+public final class ui/masud/material3/MasudMaterialThemeKt {
+	public static final fun MasudMaterialTheme (ZLui/masud/theme/MasudMaterials;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun materialMasudColorScheme (ZLandroidx/compose/runtime/Composer;II)Lui/masud/theme/MasudColorScheme;
+}
+

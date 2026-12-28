@@ -1,0 +1,39 @@
+public final class ui/masud/navigation/typed/MasudTypedNavHostKt {
+	public static final fun MasudTypedNavHost (Lui/masud/navigation/typed/MasudTypedNavigator;Landroidx/compose/ui/Modifier;Lui/masud/navigation/MasudNavSpec;Lui/masud/navigation/MasudScreenCorners;ZZLui/masud/navigation/MasudPageTransition;FLkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class ui/masud/navigation/typed/MasudTypedNavigator {
+	public static final field $stable I
+	public fun <init> (Lui/masud/navigation/MasudNavigator;)V
+	public final fun decodeRoute (Ljava/lang/String;)Ljava/lang/Object;
+	public final fun getBackStack ()Ljava/util/List;
+	public final fun getCanPop ()Z
+	public final fun getCurrent ()Ljava/lang/Object;
+	public final fun getDurationScale ()F
+	public final fun getMasudNavigator ()Lui/masud/navigation/MasudNavigator;
+	public final fun isTransitioning ()Z
+	public final fun pop ()Z
+	public final fun popTo (I)Z
+	public final fun setDurationScale (F)V
+}
+
+public final class ui/masud/navigation/typed/MasudTypedRegistration {
+	public static final field $stable I
+	public fun <init> (Lkotlinx/serialization/KSerializer;Lui/masud/navigation/MasudPageTransition;Lkotlin/jvm/functions/Function3;)V
+	public final fun getContent ()Lkotlin/jvm/functions/Function3;
+	public final fun getSerialName ()Ljava/lang/String;
+	public final fun getSerializer ()Lkotlinx/serialization/KSerializer;
+	public final fun getTransition ()Lui/masud/navigation/MasudPageTransition;
+}
+
+public final class ui/masud/navigation/typed/MasudTypedRouteKt {
+	public static final fun encodeMasudTypedRoute (Lkotlinx/serialization/KSerializer;Ljava/lang/Object;)Ljava/lang/String;
+	public static final fun getMasudTypedJson ()Lkotlinx/serialization/json/Json;
+}
+
+public final class ui/masud/navigation/typed/MasudTypedScope {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun getRegistrations ()Ljava/util/ArrayList;
+}
+

@@ -1,0 +1,11 @@
+public final class ui/masud/navigation3/MasudNav3DisplayKt {
+	public static final fun MasudNav3Display (Ljava/util/List;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/util/List;Lui/masud/navigation/MasudPageTransition;Lui/masud/navigation/MasudNavSpec;Lui/masud/navigation/MasudScreenCorners;ZLkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class ui/masud/navigation3/MasudNav3Metadata {
+	public static final field $stable I
+	public static final field INSTANCE Lui/masud/navigation3/MasudNav3Metadata;
+	public final fun source (Ljava/lang/String;)Ljava/util/Map;
+	public final fun transition (Lui/masud/navigation/MasudPageTransition;)Ljava/util/Map;
+}
+
