@@ -14,4 +14,13 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "masud-ui"
-include(":masud-ui")
+include(
+    ":masud-ui",
+    ":masud-nothing",
+    ":masud-ios",
+    ":masud-icons",
+    ":masud-m3",
+    ":masud-nav-typed",
+    ":masud-markdown",
+    ":example",
+)

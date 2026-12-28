@@ -1,4 +1,4 @@
-name: Build Masud UI AAR
+name: Build Masud UI AAR & Demo APK
 
 on:
   push:
@@ -24,12 +24,35 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build Masud UI release AAR
+      - name: Load permanent release signing key
+        if: env.KEYSTORE_B64 != ''
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/masud-ui-release.p12"
+      - name: Build Masud UI AAR & signed Demo APK
+        env:
+          MASUD_STORE_FILE: ${{ secrets.KEYSTORE_B64 != '' && format('{0}/masud-ui-release.p12', runner.temp) || '' }}
+          MASUD_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          MASUD_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          MASUD_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :masud-ui:assembleRelease
-          ls -lh masud-ui/build/outputs/aar/
+          ./gradlew --no-daemon :masud-ui:assembleRelease :example:assembleRelease
+          cp example/build/outputs/apk/release/*.apk "MasudUI-Demo-v1.0.0.apk"
+          cp masud-ui/build/outputs/aar/*release.aar "masud-ui-release.aar"
+          ls -lh MasudUI-Demo-v1.0.0.apk masud-ui-release.aar
       - uses: actions/upload-artifact@v4
         with:
-          name: masud-ui-aar
-          path: masud-ui/build/outputs/aar/*.aar
+          name: masud-ui-release
+          path: |
+            MasudUI-Demo-v1.0.0.apk
+            masud-ui-release.aar
+      - name: Upload Demo APK to v1.0.0 Release
+        if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.0"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" MasudUI-Demo-v1.0.0.apk masud-ui-release.aar --repo "$GITHUB_REPOSITORY" --clobber
+          fi

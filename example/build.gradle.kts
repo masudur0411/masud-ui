@@ -9,7 +9,7 @@ plugins {
 }
 
 // release 签名：优先读环境变量（CI 里来自仓库 Secrets，或工作流临时生成的 keystore），都没有就退回 debug 签名
-val signingStore = System.getenv("GOO_STORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
+val signingStore = System.getenv("MASUD_STORE_FILE")?.let { file(it) }?.takeIf { it.exists() }
 
 val androidSharedRes = layout.buildDirectory.dir("generated/sharedRes")
 val syncAndroidSharedRes = tasks.register<Sync>("syncAndroidSharedRes") {
@@ -28,8 +28,8 @@ android {
         applicationId = "ui.masud.demo"
         minSdk = 23
         targetSdk = 35
-        versionCode = (System.getenv("GOO_VERSION_CODE") ?: property("EXAMPLE_VERSION_CODE").toString()).toInt()
-        versionName = "0.1.$versionCode"
+        versionCode = (System.getenv("MASUD_VERSION_CODE") ?: property("EXAMPLE_VERSION_CODE").toString()).toInt()
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testProguardFiles("proguard-test-rules.pro")
     }
@@ -38,9 +38,9 @@ android {
         if (signingStore != null) {
             create("release") {
                 storeFile = signingStore
-                storePassword = System.getenv("GOO_STORE_PASSWORD")
-                keyAlias = System.getenv("GOO_KEY_ALIAS")
-                keyPassword = System.getenv("GOO_KEY_PASSWORD")
+                storePassword = System.getenv("MASUD_STORE_PASSWORD")
+                keyAlias = System.getenv("MASUD_KEY_ALIAS")
+                keyPassword = System.getenv("MASUD_KEY_PASSWORD")
             }
         }
     }
